@@ -17,30 +17,45 @@ st.divider()
 # KPI карточкалары үшін орын (беттің басында)
 kpi_container = st.container()
 
-# CSV файл жүктеу
-uploaded_file = st.file_uploader(
-    "📂 CSV файлын жүктеңіз",
-    type=["csv"]
-)
-
-# Файл жүктелмесе, sales.csv автоматты түрде ашылады
-if uploaded_file is None:
-    uploaded_file = "sales.csv"
-
-df = pd.read_csv(uploaded_file)
-
-# Өңделмеген бастапқы кесте (Тапсырма 1–4 үшін)
-raw_df = df.copy()
-
-# Деректерді тексеру
+# Қажетті бағандар
 required_columns = [
     "date", "product", "category",
     "city", "quantity", "price"
 ]
 
-if not all(col in df.columns for col in required_columns):
-    st.error("CSV файлында қажетті бағандар жоқ!")
-    st.stop()
+# CSV файлдарын жүктеу (бірнеше файл таңдауға болады)
+uploaded_files = st.file_uploader(
+    "📂 CSV файлдарын жүктеңіз (бірнеше файл таңдауға болады)",
+    type=["csv"],
+    accept_multiple_files=True
+)
+
+# Файл жүктелмесе, sales.csv автоматты түрде ашылады
+if not uploaded_files:
+    df = pd.read_csv("sales.csv")
+else:
+    tables = []
+
+    for file in uploaded_files:
+        table = pd.read_csv(file)
+
+        # Әр файлды тексеру: қажетті бағандар жоқ болса, файл өткізіліп жіберіледі
+        if not all(col in table.columns for col in required_columns):
+            st.error(f"{file.name} файлында қажетті бағандар жоқ! Бұл файл есепке алынбайды.")
+            continue
+
+        tables.append(table)
+
+    if not tables:
+        st.stop()
+
+    # Барлық файлдарды бір кестеге біріктіру
+    df = pd.concat(tables, ignore_index=True)
+
+    st.info(f"Біріктірілген файлдар: {len(tables)}, барлық жолдар: {len(df)}")
+
+# Өңделмеген бастапқы кесте (Тапсырма 1–4 үшін)
+raw_df = df.copy()
 
 # Деректерді өңдеу
 df["date"] = pd.to_datetime(
@@ -244,7 +259,8 @@ st.header("📝 Практикалық тапсырмалар")
 # Тапсырма 1. CSV файлды жүктеу мүмкіндігін жасаңыз.
 # Файлдағы барлық ақпаратты экранға шығарыңыз.
 with st.expander("Тапсырма 1. CSV файлды жүктеу және барлық ақпаратты шығару"):
-    st.write("Файл беттің басындағы «CSV файлын жүктеңіз» батырмасы арқылы жүктеледі.")
+    st.write("Файлдар беттің басындағы «CSV файлдарын жүктеңіз» батырмасы арқылы жүктеледі. "
+             "Бірнеше файл таңдалса, олар бір кестеге біріктіріледі.")
     st.dataframe(raw_df)
 
 # Тапсырма 2. Кестенің алғашқы 10 жолын көрсетіңіз.
