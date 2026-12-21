@@ -14,6 +14,9 @@ st.title("📊 SALES ANALYTICS DASHBOARD")
 st.caption("Интернет-дүкеннің сатылымдарын аналитикалық талдау")
 st.divider()
 
+# KPI карточкалары үшін орын (беттің басында)
+kpi_container = st.container()
+
 # CSV файл жүктеу
 uploaded_file = st.file_uploader(
     "📂 CSV файлын жүктеңіз",
@@ -93,31 +96,36 @@ total_quantity = filtered_df["quantity"].sum()
 total_orders = len(filtered_df)
 average_revenue = filtered_df["revenue"].mean()
 
-st.subheader("📈 Негізгі көрсеткіштер")
+with kpi_container:
+    st.subheader("📈 Негізгі көрсеткіштер")
 
-col1, col2, col3, col4 = st.columns(4)
+    col1, col2, col3, col4 = st.columns(4)
 
-col1.metric(
-    "Жалпы табыс",
-    f"{total_revenue:,.0f} ₸"
-)
+    col1.metric(
+        "Жалпы табыс",
+        f"{total_revenue:,.0f} ₸",
+        border=True
+    )
 
-col2.metric(
-    "Сатылған тауар",
-    f"{total_quantity:,.0f}"
-)
+    col2.metric(
+        "Сатылған тауар",
+        f"{total_quantity:,.0f}",
+        border=True
+    )
 
-col3.metric(
-    "Тапсырыс саны",
-    total_orders
-)
+    col3.metric(
+        "Тапсырыс саны",
+        total_orders,
+        border=True
+    )
 
-col4.metric(
-    "Орташа сатылым",
-    f"{average_revenue:,.0f} ₸"
-)
+    col4.metric(
+        "Орташа сатылым",
+        f"{average_revenue:,.0f} ₸",
+        border=True
+    )
 
-st.divider()
+    st.divider()
 
 # Диаграммалар
 st.subheader("📊 Сатылым аналитикасы")
