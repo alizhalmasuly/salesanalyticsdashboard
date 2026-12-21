@@ -253,7 +253,10 @@ with st.expander("Тапсырма 2. Алғашқы 10 жол"):
 
 # Тапсырма 3. Кестедегі барлық бағандардың атауларын шығарыңыз.
 with st.expander("Тапсырма 3. Бағандардың атаулары"):
-    st.write(list(raw_df.columns))
+    st.dataframe(
+        pd.DataFrame({"Баған атауы": raw_df.columns}),
+        hide_index=True
+    )
 
 # Тапсырма 4. Деректердің жалпы санын көрсетіңіз.
 with st.expander("Тапсырма 4. Деректердің жалпы саны"):
