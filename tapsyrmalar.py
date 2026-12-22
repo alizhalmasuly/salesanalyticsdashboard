@@ -30,7 +30,7 @@ def show_tasks():
 
     # Тапсырма 3. Кестедегі барлық бағандардың атауларын шығарыңыз.
     st.subheader("Тапсырма 3")
-        columns_df = pd.DataFrame({
+    columns_df = pd.DataFrame({
         "№": range(1, len(df.columns) + 1),
         "Баған атауы": df.columns
     })
