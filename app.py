@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from tapsyrmalar import show_tasks
 
 # Бет параметрлері
 st.set_page_config(
@@ -8,6 +9,16 @@ st.set_page_config(
     page_icon="📊",
     layout="wide"
 )
+
+# Бөлімді таңдау: Dashboard немесе 1–20 тапсырмалар
+page = st.sidebar.radio(
+    "📑 Бөлім",
+    ["📊 Dashboard", "📝 Тапсырмалар (1–20)"]
+)
+
+if page == "📝 Тапсырмалар (1–20)":
+    show_tasks()
+    st.stop()
 
 # Дизайн
 st.title("📊 SALES ANALYTICS DASHBOARD")
